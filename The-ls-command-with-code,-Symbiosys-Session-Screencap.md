@@ -1,4 +1,6 @@
-I wondered if some session screen capture and code might amuse folks. Here is a typical user session using the ls command and explaining the CLI code that generates it. 
+I wondered if some session screen capture and code might amuse folks. Here is a typical user session using the ls command and explaining the Kernel code that generates it.
+
+Shows how the resident assembler editor (rae) is integrated into the Command Line Interface. 
 
     .
     .g 9000
@@ -48,10 +50,10 @@ I wondered if some session screen capture and code might amuse folks. Here is a 
      4650             .by 'fn' $00
      4660             rts
      4670  cfl.begin  zargcpy (zargv[1] pattern)     copies the arg to the pattern buffer
-     4680             jmp proc.flist                              and call the kernel file list processor
+     4680             jmp proc.flist                          and call the kernel file list processor
      4690  ;
 
-     then the actual code needed to make an ls commend becomes
+     then the actual code needed to make an ls command becomes
 
 
     this is the user supplied subroutine to be given to the batch processor to be executed  on every matching file, in the case of ls all it does is print the file details and returns
@@ -64,5 +66,5 @@ I wondered if some session screen capture and code might amuse folks. Here is a 
 
      4780  cmnd.ls    setosfl (readfrwrd)   sets the os to read the directory forward 
      4790             batchpr (proc.ls)    then the batch file list is called with a pointer to
-     4800  ;                                              the code to be called when a match is encountered
+     4800  ;                                      the code to be called when a match is encountered
 
